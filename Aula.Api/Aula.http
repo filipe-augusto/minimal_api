@@ -1,0 +1,35 @@
+@host = http://localhost:5041
+
+###
+
+GET {{host}}
+
+###
+
+GET {{host}}/saudacao
+
+### 
+
+GET {{host}}/soma?v1=1&v2=10
+
+###
+
+GET {{host}}/multiplica/10/5.2
+
+
+###
+POST {{host}}/inserir-usuario
+Content-Type: application/json
+
+{
+"Idade":32,
+"Nome":"Filipe"
+
+}
+
+
+
+
+
+
+

@@ -1,0 +1,46 @@
+@host = http://localhost:5041
+
+###
+
+GET {{host}}
+###
+
+GET {{host}}/retorna-usuario-1
+
+###
+
+GET {{host}}/retorna-usuario-2
+
+
+###
+
+GET {{host}}/retorna-usuario-3
+
+
+###
+
+GET {{host}}/retorna-usuario-4
+
+
+###
+
+GET {{host}}/seleciona-usuario?id=6
+
+
+
+###
+POST {{host}}/inserir-usuario
+Content-Type: application/json
+
+{
+"Idade":32,
+"Nome":"Filipe"
+
+}
+
+
+
+
+
+
+
