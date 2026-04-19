@@ -12,6 +12,9 @@ GET {{host}}/dividir?v1=10&v2=2
 GET {{host}}/multiplica/10/5.2
 
 
+###
+GET {{host}}/raizQuadrada?v1=16
+
 
 
 

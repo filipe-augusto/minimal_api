@@ -1,4 +1,6 @@
 
+using System.Diagnostics;
+
 public static class Matematica
 {
 
@@ -25,6 +27,32 @@ var resultado = v1 / v2;
     return resultado;
 });
 
+app.MapGet("/raizQuadrada", (ILogger<Program> logger, double v1) =>
+{
+    var resultado = Math.Sqrt(v1);
+    logger.LogInformation($"valor da raiz quadrada: {resultado}");
+    return resultado;
+}).AddEndpointFilter<MeuFiltro001>();
+
+
+//MIDDLEWARE - INTERCEPTADOR DE REQUISIÇÕES
+app.Use(async (context, next) =>
+{
+System.Console.WriteLine("MIDDLEWARE 1 - ANTES");
+await next();
+System.Console.WriteLine("MIDDLEWARE 1 - DEPOIS");
+});
+//MIDDLEWARE - INTERCEPTADOR DE REQUISIÇÕES
+app.Use(async (context, next) =>
+{
+   var relogio = new System.Diagnostics.Stopwatch();
+   relogio.Start();
+    await next();
+    relogio.Stop();
+    System.Console.WriteLine($"ROTA {context.Request.Path} // tempo de reposta: {relogio.ElapsedMilliseconds}ms ");
+
+
+});
 
 
     }   
