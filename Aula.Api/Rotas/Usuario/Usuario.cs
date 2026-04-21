@@ -4,16 +4,17 @@ public static class Usuario
 {
     public static void RotasUsuario(this WebApplication app)
     {
-app.MapGet("/", (ILogger<Program> looger) =>
-{
-    looger.LogInformation("entrando  no metodo");
-    return "Olá Mundo!";
-});
+// app.MapGet("/", (ILogger<Program> looger) =>
+// {
+//     looger.LogInformation("entrando  no metodo");
+//     return "Olá Mundo!";
+// });
 
         app.MapPost("/inserir-usuario", (UsuarioDTO usuario) =>
 {
     return $"{usuario.Nome} - {usuario.Idade}";
-});
+}).WithTags("Usuario");
+
         app.MapGet("/retorna-usuario-1", () =>
         {
             var usuario = new UsuarioDTO
@@ -22,7 +23,7 @@ app.MapGet("/", (ILogger<Program> looger) =>
             Idade = 33
             };
             return usuario;                     
-        });
+        }).WithTags("Usuario");
 
            app.MapGet("/retorna-usuario-2", () =>
         {
@@ -32,7 +33,7 @@ app.MapGet("/", (ILogger<Program> looger) =>
             Idade = 33
             };
             return Results.Json(usuario);                     
-        });
+        }).WithTags("Usuario");
 
            app.MapGet("/retorna-usuario-3", () =>
         {
@@ -44,7 +45,7 @@ app.MapGet("/", (ILogger<Program> looger) =>
             return Results.Json(usuario, 
             new System.Text.Json.JsonSerializerOptions{
                 PropertyNamingPolicy = JsonNamingPolicy.CamelCase});                     
-        });
+        }).WithTags("Usuario");
 
                  app.MapGet("/retorna-usuario-4", () =>
         {
@@ -54,7 +55,7 @@ app.MapGet("/", (ILogger<Program> looger) =>
             Idade = 33
             };
             return Results.Json(usuario, new System.Text.Json.JsonSerializerOptions{PropertyNamingPolicy = JsonNamingPolicy.KebabCaseUpper});                     
-        });
+        }).WithTags("Usuario");;
 
         app.MapGet("/seleciona-usuario", (int id) =>
         {
@@ -72,7 +73,7 @@ else if (id == 5) return Results.Ok("Usuario selecionado com sucesso!");
                 return Results.Problem(ex.Message);
             }
 
-        });
+        }).WithTags("Usuario");
 
     }
     

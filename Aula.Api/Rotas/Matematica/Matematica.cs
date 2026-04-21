@@ -11,6 +11,12 @@ app.MapGet("/multiplica/{n1}/{n2}",(ILogger<Program> logger,decimal n1, decimal 
     var resultado = n1* n2;
     logger.LogInformation($"valor : {resultado}");
     return resultado;
+}).WithTags("Matematica")
+.WithOpenApi(op =>
+{
+    op.Summary = "Multiplica dois números";
+    op.Description = "Essa rota recebe dois números e retorna o resultado da multiplicação";
+    return op;
 });
 
 app.MapGet("/soma", (ILogger<Program> logger, decimal v1, decimal v2) =>
@@ -18,6 +24,11 @@ app.MapGet("/soma", (ILogger<Program> logger, decimal v1, decimal v2) =>
    logger.LogInformation("entrando na soma");
    var resultado =  v1 + v2;
    return resultado;
+}).WithTags("Matematica").WithOpenApi(op =>
+{
+    op.Summary = "Soma dois números";
+    op.Description = "Essa rota recebe dois números e retorna o resultado da soma";
+    return op;
 });
 
 app.MapGet("/dividir", (ILogger<Program> logger, decimal v1, decimal v2) =>
@@ -25,6 +36,11 @@ app.MapGet("/dividir", (ILogger<Program> logger, decimal v1, decimal v2) =>
 var resultado = v1 / v2;
     logger.LogInformation($"valor da divisão: {resultado}");
     return resultado;
+}).WithTags("Matematica").WithOpenApi(op =>
+{
+    op.Summary = "Divide dois números";
+    op.Description = "Essa rota recebe dois números e retorna o resultado da divisão";
+    return op;
 });
 
 app.MapGet("/raizQuadrada", (ILogger<Program> logger, double v1) =>
@@ -32,7 +48,9 @@ app.MapGet("/raizQuadrada", (ILogger<Program> logger, double v1) =>
     var resultado = Math.Sqrt(v1);
     logger.LogInformation($"valor da raiz quadrada: {resultado}");
     return resultado;
-}).AddEndpointFilter<MeuFiltro001>();
+})
+.WithTags("Matematica")
+.AddEndpointFilter<MeuFiltro001>();
 
 
 //MIDDLEWARE - INTERCEPTADOR DE REQUISIÇÕES

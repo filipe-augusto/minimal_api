@@ -57,3 +57,9 @@ C:\Users\User_PC\source\repos\minimal_api\Aula.Api\obj\Debug\net10.0\Aula.Api.ge
 C:\Users\User_PC\source\repos\minimal_api\Aula.Api\obj\Debug\net10.0\ref\Aula.Api.dll
 C:\Users\User_PC\source\repos\minimal_api\Aula.Api\obj\Debug\net10.0\Aula.Api.csproj.AssemblyReference.cache
 C:\Users\User_PC\source\repos\minimal_api\Aula.Api\obj\Debug\net10.0\Aula.Api.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\User_PC\source\repos\minimal_api\Aula.Api\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\User_PC\source\repos\minimal_api\Aula.Api\bin\Debug\net10.0\Microsoft.OpenApi.dll
+C:\Users\User_PC\source\repos\minimal_api\Aula.Api\obj\Debug\net10.0\Aula.Api.csproj.Up2Date
+C:\Users\User_PC\source\repos\minimal_api\Aula.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\User_PC\source\repos\minimal_api\Aula.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\User_PC\source\repos\minimal_api\Aula.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll

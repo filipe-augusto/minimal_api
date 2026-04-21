@@ -3,15 +3,19 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
-//builder.services.AddEndpointsApiExplorer();
-//builder.services.AddSwaggerGen();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
 app.RotasMatematica();
 app.RotasUsuario();
-
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 app.Run();
 
-//dotnet add package Swashuckle.AspNetCore
+//dotnet add package Swashbuckle.AspNetCore
 //dotnet add package microsoft.AspNetCore.OpenApi
